@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: polymarket-tracker
+    env: node
+    buildCommand: npm install
+    startCommand: npm run server
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: CLOB_API_URL
+        value: https://clob.polymarket.com
+      - key: GAMMA_API_URL
+        value: https://gamma-api.polymarket.com
+      - key: TRACKED_WALLETS
+        sync: false
+      - key: MIN_WIN_RATE
+        value: 60
+      - key: MIN_TRADES
+        value: 10

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymarket Trader Tracker - Başarılı Trader'ları Takip Et</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 Polymarket Trader Tracker</h1>
+                <p class="subtitle">Başarılı trader'ları takip et, stratejilerini öğren</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="card">
+                    <h2>🔍 Wallet Analizi</h2>
+                    <p class="description">Bir Polymarket trader'ının performansını analiz edin</p>
+
+                    <div class="search-form">
+                        <input
+                            type="text"
+                            id="walletInput"
+                            placeholder="Wallet adresi (0x...)"
+                            class="wallet-input"
+                        >
+                        <button onclick="analyzeWallet()" class="btn btn-primary">
+                            Analiz Et
+                        </button>
+                    </div>
+
+                    <!-- Quick examples -->
+                    <div class="examples">
+                        <small>Örnek:</small>
+                        <button onclick="setExample('0x742d35Cc6634C0532925a3b844Bc454e4438f44e')" class="btn-link">
+                            Örnek Wallet
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analiz ediliyor...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+
+                <!-- Trader Stats -->
+                <div class="card">
+                    <h2>📈 Trader İstatistikleri</h2>
+                    <div id="traderStats" class="stats-grid"></div>
+                </div>
+
+                <!-- Recent Trades -->
+                <div class="card">
+                    <h2>📜 Son İşlemler</h2>
+                    <div id="recentTrades" class="trades-list"></div>
+                </div>
+
+            </section>
+
+            <!-- Leaderboard Section -->
+            <section class="leaderboard-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🏆 Top Trader'lar</h2>
+                        <button onclick="loadLeaderboard()" class="btn btn-secondary">
+                            Yenile
+                        </button>
+                    </div>
+                    <div id="leaderboard" class="leaderboard-list">
+                        <p class="text-muted">Leaderboard yüklemek için "Yenile" butonuna tıklayın</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compare Section -->
+            <section class="compare-section">
+                <div class="card">
+                    <h2>⚖️ Wallet Karşılaştırma</h2>
+                    <p class="description">Birden fazla wallet'ı karşılaştırın (virgülle ayırın)</p>
+
+                    <div class="compare-form">
+                        <textarea
+                            id="compareInput"
+                            placeholder="0x123..., 0x456..., 0x789..."
+                            rows="3"
+                            class="compare-input"
+                        ></textarea>
+                        <button onclick="compareWallets()" class="btn btn-primary">
+                            Karşılaştır
+                        </button>
+                    </div>
+
+                    <div id="compareResults" class="compare-results"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>💡 Bu araç Polymarket API kullanarak trader performansını analiz eder</p>
+            <p><small>Not: Geçmiş performans gelecek performansı garanti etmez. DYOR!</small></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
